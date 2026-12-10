@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// ─────────────────────────────────────────────────────────────
+//  Who can read/write what. This file is what actually protects
+//  student data. Deploy it with:  firebase deploy --only firestore:rules
+// ─────────────────────────────────────────────────────────────
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // users/{uid}: each student's private progress. Only they can see it.
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(
+             ['completed', 'streak', 'nickname', 'showOnLeaderboard', 'updatedAt'])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() <= 24;
+    }
+
+    // leaderboard/{uid}: public nickname + XP. Anyone can read;
+    // only the owner can write their own row, with sane values.
+    match /leaderboard/{uid} {
+      allow read: if true;
+      allow delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['nickname', 'xp', 'updatedAt'])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() > 0
+        && request.resource.data.nickname.size() <= 24
+        && request.resource.data.xp is int
+        && request.resource.data.xp >= 0
+        // Max XP possible in the course, plus headroom. Raise it if you add lessons.
+        && request.resource.data.xp <= 2000;
+    }
+
+    // Everything else is locked.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

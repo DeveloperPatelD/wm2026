@@ -1,0 +1,45 @@
+/* Bare-bones layout only. No colors, no theme: browser defaults do the rest.
+   Add your design on top of this later. */
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+  line-height: 1.5;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+button {
+  margin: 2px 4px 2px 0;
+}
+button[aria-pressed='true'] {
+  font-weight: bold;
+}
+fieldset {
+  border: 1px solid;
+}
+legend {
+  font-weight: bold;
+}
+blockquote {
+  border-left: 3px solid;
+  margin: 8px 0;
+  padding: 4px 12px;
+}
+table {
+  border-collapse: collapse;
+}
+th,
+td {
+  border: 1px solid;
+  padding: 4px 8px;
+  text-align: left;
+}
+progress {
+  vertical-align: middle;
+}

@@ -6,5 +6,4 @@ dist
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
-# Never commit service-account keys
 *serviceAccount*.json

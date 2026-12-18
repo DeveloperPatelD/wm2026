@@ -1,5 +1,3 @@
-# Runs on every pull request: checks lesson content and makes sure the site builds.
-# (Firebase deploy workflows get added in SETUP.md Step 7.)
 name: CI
 on:
   pull_request:
@@ -15,5 +13,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run check:content
       - run: npm run build

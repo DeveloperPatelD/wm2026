@@ -1,0 +1,443 @@
+body {
+  margin: 0;
+  color: #f2f4ff;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background-color: #000;
+  background-image:
+    radial-gradient(1px 1px at 23px 37px, #fff, transparent),
+    radial-gradient(1px 1px at 141px 73px, #ccc, transparent),
+    radial-gradient(1.5px 1.5px at 67px 163px, #fff, transparent),
+    radial-gradient(1px 1px at 193px 119px, #aaa, transparent),
+    radial-gradient(1px 1px at 89px 211px, #fff, transparent),
+    radial-gradient(2px 2px at 251px 41px, #fff, transparent),
+    radial-gradient(1px 1px at 311px 277px, #ddd, transparent),
+    radial-gradient(1px 1px at 17px 293px, #bbb, transparent),
+    radial-gradient(1.5px 1.5px at 173px 331px, #eee, transparent),
+    radial-gradient(1px 1px at 359px 151px, #999, transparent);
+  background-size: 233px 241px, 197px 181px, 311px 293px, 271px 263px, 157px 173px, 389px 367px, 419px 401px, 347px 313px, 433px 409px, 379px 353px;
+  background-attachment: fixed;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.narrow {
+  max-width: 460px;
+}
+
+.center {
+  text-align: center;
+}
+
+.muted {
+  color: #9aa3c7;
+}
+
+h1 {
+  text-align: center;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+.button,
+input {
+  font: inherit;
+  color: inherit;
+  padding: 10px 18px;
+  border: 1px solid #ffffff80;
+  border-radius: 999px;
+  background: #ffffff14;
+  text-decoration: none;
+  display: inline-block;
+  margin: 6px 6px 6px 0;
+  cursor: pointer;
+}
+
+input {
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: text;
+}
+
+input[type='checkbox'] {
+  width: auto;
+}
+
+.link {
+  border: none;
+  background: none;
+  text-decoration: underline;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-bottom: 1px solid #ffffff30;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ffffff30;
+}
+
+.me {
+  color: #9fd8ff;
+  font-weight: bold;
+}
+
+.map {
+  position: relative;
+  width: 340px;
+  margin: 0 auto;
+}
+
+.route {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.route polyline {
+  fill: none;
+  stroke: #ffffff50;
+  stroke-width: 2;
+  stroke-dasharray: 2 10;
+}
+
+.meteor,
+.planet {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, -50%);
+  text-decoration: none;
+}
+
+.meteor::before {
+  content: '';
+  position: absolute;
+  width: 110px;
+  height: 30px;
+  right: 50%;
+  top: 10px;
+  transform: rotate(35deg);
+  transform-origin: right center;
+  border-radius: 50%;
+  background: linear-gradient(to left, #ff8c3cb0, transparent);
+  filter: blur(4px);
+}
+
+.rock {
+  position: absolute;
+  inset: 0;
+  border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%;
+  background: radial-gradient(circle at 35% 30%, #b3a594, #6b5d50 55%, #2b241f);
+  box-shadow: inset -8px -8px 14px #0009, 0 0 16px #ff8c3c80;
+  transform: rotate(var(--turn));
+}
+
+.rock::before,
+.rock::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: #3a3029;
+}
+
+.rock::before {
+  width: 18px;
+  height: 14px;
+  left: 20px;
+  top: 30px;
+}
+
+.rock::after {
+  width: 10px;
+  height: 9px;
+  left: 46px;
+  top: 18px;
+}
+
+.planet {
+  width: 130px;
+  height: 130px;
+}
+
+.planet .rock {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8fe3ff, #2a8fe0 40%, #0f4fa8 70%, #071f4d);
+  box-shadow: inset -20px -16px 30px #000b, 0 0 30px #50beff90;
+}
+
+.planet .rock::before {
+  width: 50px;
+  height: 34px;
+  left: 22px;
+  top: 30px;
+  background: #3fae6a;
+}
+
+.planet .rock::after {
+  width: 34px;
+  height: 26px;
+  left: 70px;
+  top: 74px;
+  background: #2f9a5b;
+}
+
+.current .rock {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  margin-top: 8px;
+  text-align: center;
+  font-weight: bold;
+  text-shadow: 0 1px 6px #000;
+}
+
+.check {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  text-align: center;
+  line-height: 26px;
+  font-weight: bold;
+}
+
+.unknown {
+  height: 100vh;
+  margin-top: -60px;
+  background: linear-gradient(transparent, #000 160px);
+}
+
+.rocket {
+  position: absolute;
+  margin: -100px 0 0 -10px;
+  transition: left 1.2s ease-in-out, top 1.2s ease-in-out;
+  animation: bob 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.flame {
+  transform-origin: 32px 49px;
+  animation: flicker 0.15s infinite alternate;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: #ffffff25;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  background: #9fd8ff;
+  transition: width 0.3s;
+}
+
+.box {
+  white-space: pre-line;
+  padding: 22px;
+  min-height: 110px;
+  border: 1px solid #ffffff50;
+  border-radius: 18px;
+  background: #0a0c1ed0;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-radius: 14px;
+}
+
+.right {
+  border-color: #4ade80;
+}
+
+.wrong {
+  border-color: #fb7185;
+}
+
+.good {
+  color: #4ade80;
+}
+
+.bad {
+  color: #fb7185;
+}
+
+.pulse {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 18px 6px #9fd8ff90;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes glow {
+  50% {
+    filter: brightness(1.4);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes flicker {
+  to {
+    transform: scaleY(0.7);
+  }
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.badge {
+  width: 130px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.badge.locked {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.badge-icon {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  border: 3px solid #ffffffa0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px #ffffff40;
+}
+
+.badge-icon .rock {
+  inset: 16px;
+}
+
+.star {
+  font-size: 44px;
+  color: #ffd84d;
+}
+
+.badge > strong,
+.badge > span {
+  display: block;
+}
+
+.game {
+  display: block;
+  width: 100%;
+  border: 1px solid #ffffff50;
+  border-radius: 18px;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.nickname {
+  min-height: 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.planet.red .rock {
+  background: radial-gradient(circle at 35% 30%, #ffb199, #d9452b 40%, #8a1f12 70%, #3d0a05);
+  box-shadow: inset -20px -16px 30px #000b, 0 0 30px #ff5a3c90;
+}
+
+.planet.red .rock::before,
+.planet.red .rock::after {
+  background: #7a1c10;
+}
+
+.planet.purple .rock {
+  background: radial-gradient(circle at 35% 30%, #e3c2ff, #9b4dff 40%, #5a1fb0 70%, #24084f);
+  box-shadow: inset -20px -16px 30px #000b, 0 0 30px #b070ff90;
+}
+
+.planet.purple .rock::before,
+.planet.purple .rock::after {
+  background: #c79bff;
+}
+
+.tutorial {
+  min-height: 0;
+  font-size: 17px;
+  white-space: normal;
+  text-align: left;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.references {
+  max-width: 760px;
+}
+
+.references h1,
+.references h2 {
+  text-align: left;
+}
+
+.form {
+  width: 100%;
+  border-radius: 8px;
+  background: white;
+}

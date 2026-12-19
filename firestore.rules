@@ -10,7 +10,7 @@ service cloud.firestore {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly(
-             ['completed', 'streak', 'nickname', 'showOnLeaderboard', 'updatedAt'])
+             ['completed', 'streak', 'nickname', 'showOnLeaderboard', 'coins', 'savers', 'multipliers', 'updatedAt'])
         && request.resource.data.nickname is string
         && request.resource.data.nickname.size() <= 24;
     }
